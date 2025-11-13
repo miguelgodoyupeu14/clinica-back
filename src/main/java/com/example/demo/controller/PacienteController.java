@@ -1,55 +1,49 @@
 package com.example.demo.controller;
 
-import com.example.demo.entity.Producto;
-import com.example.demo.service.ProductoService;
-
+import com.example.demo.entity.Paciente;
+import com.example.demo.service.PacienteService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-
 @RestController
-@RequestMapping("/api/productos")
+@RequestMapping("/api/pacientes")
 @RequiredArgsConstructor
-@Slf4j
-@CrossOrigin(origins = {"http://localhost:*", "http://127.0.0.1:*"}) 
-public class ProductoController {
-	@Autowired
-    private ProductoService productoService;
+@CrossOrigin(origins = {"http://localhost:*", "http://127.0.0.1:*"})
+public class PacienteController {
+    private final PacienteService pacienteService;
 
     @GetMapping
-    public ResponseEntity<List<Producto>> readAll() {
+    public ResponseEntity<List<Paciente>> readAll() {
         try {
-            List<Producto> productos = productoService.readAll();
-            if (productos.isEmpty()) {
+            List<Paciente> pacientes = pacienteService.readAll();
+            if (pacientes.isEmpty()) {
                 return new ResponseEntity<>(HttpStatus.NO_CONTENT);
             }
-            return new ResponseEntity<>(productos, HttpStatus.OK);
+            return new ResponseEntity<>(pacientes, HttpStatus.OK);
         } catch (Exception e) {
             return new ResponseEntity<>(null, HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
 
     @PostMapping
-    public ResponseEntity<Producto> crear(@Valid @RequestBody Producto pro) {
+    public ResponseEntity<Paciente> crear(@Valid @RequestBody Paciente paciente) {
         try {
-            Producto p = productoService.create(pro);
+            Paciente p = pacienteService.create(paciente);
             return new ResponseEntity<>(p, HttpStatus.CREATED);
         } catch (Exception e) {
             return new ResponseEntity<>(null, HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<Producto> getProductoById(@PathVariable("id") Long id) {
+    @GetMapping("/{dni}")
+    public ResponseEntity<Paciente> getPacienteById(@PathVariable("dni") String dni) {
         try {
-            Producto p = productoService.read(id);
+            Paciente p = pacienteService.read(dni);
             if (p != null) {
                 return new ResponseEntity<>(p, HttpStatus.OK);
             } else {
@@ -60,21 +54,21 @@ public class ProductoController {
         }
     }
 
-    @DeleteMapping("/{id}")
-    public ResponseEntity<HttpStatus> deleteProducto(@PathVariable("id") Long id) {
+    @DeleteMapping("/{dni}")
+    public ResponseEntity<HttpStatus> deletePaciente(@PathVariable("dni") String dni) {
         try {
-        	productoService.delete(id);
+            pacienteService.delete(dni);
             return new ResponseEntity<>(HttpStatus.NO_CONTENT);
         } catch (Exception e) {
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
 
-    @PutMapping("/{id}")
-    public ResponseEntity<Producto> updateProducto(@PathVariable("id") Long id, @Valid @RequestBody Producto pro) {
-        Producto p = productoService.read(id);
+    @PutMapping("/{dni}")
+    public ResponseEntity<Paciente> updatePaciente(@PathVariable("dni") String dni, @Valid @RequestBody Paciente paciente) {
+        Paciente p = pacienteService.read(dni);
         if (p != null) {
-            return new ResponseEntity<>(productoService.update(pro), HttpStatus.OK);
+            return new ResponseEntity<>(pacienteService.update(paciente), HttpStatus.OK);
         } else {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }

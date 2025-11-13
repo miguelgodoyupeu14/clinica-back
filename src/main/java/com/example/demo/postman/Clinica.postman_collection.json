@@ -1,0 +1,310 @@
+{
+	"info": {
+		"_postman_id": "700e6163-bcd6-467a-b1d8-115a318d9b40",
+		"name": "Clinica",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "37746776"
+	},
+	"item": [
+		{
+			"name": "Paciente",
+			"item": [
+				{
+					"name": "Agregar",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"dni\": \"12345679\",\r\n  \"nombre\": \"Alex\",\r\n  \"apellidoPaterno\": \"Fernandez\",\r\n  \"apellidoMaterno\": \"Ramirez\",\r\n  \"direccion\": \"Av.Huancayo 123\",\r\n  \"telefono\": \"987654322\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/pacientes",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"pacientes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"dni\": \"12345679\",\r\n  \"nombre\": \"Alex\",\r\n  \"apellidoPaterno\": \"Fernandez\",\r\n  \"apellidoMaterno\": \"Ramirez\",\r\n  \"direccion\": \"Av.Huancayo 123\",\r\n  \"telefono\": \"987654322\"\r\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/pacientes",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"pacientes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Editar",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"dni\": \"12345679\",\r\n  \"nombre\": \"Alexis\",\r\n  \"apellidoPaterno\": \"Fernandez\",\r\n  \"apellidoMaterno\": \"Ramirez\",\r\n  \"direccion\": \"Av.Huancayo 123\",\r\n  \"telefono\": \"987654322\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/pacientes/12345679",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"pacientes",
+								"12345679"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Medico",
+			"item": [
+				{
+					"name": "Agregar",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"cmp\": \"CMP00124\",\r\n  \"nombre\": \"Raul\",\r\n  \"apellidos\": \"Vilca Torres\",\r\n  \"especialidad\": \"Pediatría\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/medicos",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"medicos"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"cmp\": \"CMP00123\",\r\n  \"nombre\": \"Raul\",\r\n  \"apellidos\": \"Vilca Torres\",\r\n  \"especialidad\": \"Pediatría\"\r\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/medicos",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"medicos"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Editar",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"cmp\": \"CMP00124\",\r\n  \"nombre\": \"Raul\",\r\n  \"apellidos\": \"Vilca Torre\",\r\n  \"especialidad\": \"Pediatría\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/medicos/CMP00124",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"medicos",
+								"CMP00124"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Historia-Clinica",
+			"item": [
+				{
+					"name": "Agregar",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"paciente\": {\r\n    \"dni\": \"12345678\"\r\n  },\r\n  \"medico\": {\r\n    \"cmp\": \"CMP00123\"\r\n},\r\n  \"fechaAtencion\": \"2025-11-13\",\r\n  \"diagnostico\": \"Hipertensión arterial\",\r\n  \"analisis\": \"Presión elevada, antecedentes familiares\",\r\n  \"tratamiento\": \"Medicamentos y dieta baja en sal\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/historias-clinicas",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"historias-clinicas"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"paciente\": {\r\n    \"dni\": \"12345678\"\r\n  },\r\n  \"medico\": {\r\n    \"cmp\": \"CMP00123\"\r\n},\r\n  \"fechaAtencion\": \"2025-11-13\",\r\n  \"diagnostico\": \"Hipertensión arterial\",\r\n  \"analisis\": \"Presión elevada, antecedentes familiares\",\r\n  \"tratamiento\": \"Medicamentos y dieta baja en sal\"\r\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/historias-clinicas",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"historias-clinicas"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Editar",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"id\": 1,\r\n    \"paciente\": {\r\n        \"dni\": \"12345678\",\r\n        \"nombre\": \"Juan\",\r\n        \"apellidoPaterno\": \"Perez\",\r\n        \"apellidoMaterno\": \"Gomez\",\r\n        \"direccion\": \"Av. Siempre Viva 123\",\r\n        \"telefono\": \"987654321\"\r\n    },\r\n    \"medico\": {\r\n        \"cmp\": \"CMP00123\",\r\n        \"nombre\": \"Raul\",\r\n        \"apellidos\": \"Vilca Torres\",\r\n        \"especialidad\": \"Pediatría\"\r\n    },\r\n    \"fechaAtencion\": \"2025-11-13\",\r\n    \"diagnostico\": \"Hipertensión arterial\",\r\n    \"analisis\": \"Presión elevada, antecedentes familiares\",\r\n    \"tratamiento\": \"Medicamentos y dieta baja en sal. Cero grasas\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/historias-clinicas/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"historias-clinicas",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
